@@ -4,24 +4,33 @@ from collections import deque
 class HitCounter:
 
     def __init__(self):
-        self.hits = deque()
+        self.queue = deque()
 
     def hit(self, timestamp: int) -> None:
-        self.hits.append(timestamp)
+        self.queue.append(timestamp)
 
     def getHits(self, timestamp: int) -> int:
-        while self.hits and self.hits[0] <= timestamp - 300:
-            self.hits.popleft()
+        while self.queue and timestamp - self.queue[0] >= 300:
+            self.queue.popleft()
 
-        return len(self.hits)
+        return len(self.queue)
+
+    # Your HitCounter object will be instantiated and called as such:
+
+
+# obj = HitCounter()
+# obj.hit(timestamp)
+# param_2 = obj.getHits(timestamp)
 
 
 def test():
-    hitCounter = HitCounter()
-    hitCounter.hit(1)
-    hitCounter.hit(2)
-    hitCounter.hit(3)
-    hitCounter.getHits(4)
-    hitCounter.hit(300)
-    hitCounter.getHits(300)
-    hitCounter.getHits(301)
+    obj = HitCounter()
+    obj.hit(2)
+    obj.hit(3)
+    obj.hit(4)
+    print(obj.getHits(300))
+    print(obj.getHits(301))
+    print(obj.getHits(302))
+    print(obj.getHits(304))
+    obj.hit(501)
+    print(obj.getHits(600))
